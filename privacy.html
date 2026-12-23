@@ -17,6 +17,7 @@
     section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
     h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; }
     h2 { font-size: 18px; margin: 24px 0 8px; }
+    h3 { font-size: 16px; margin: 16px 0 4px; }
     .date { color: var(--muted); margin: 0 0 16px; }
     ul { padding-left: 20px; }
     a { color: var(--green); }
@@ -28,12 +29,13 @@
 
   <section id="tr" lang="tr">
     <h1>Nokta Savaşı — Gizlilik Politikası</h1>
-    <p class="date">Yürürlük tarihi: 16 Aralık 2026</p>
-    <p>Nokta Savaşı'nın ("uygulama") geliştiricisinin bir sunucusu yoktur; verilerini satmaz, reklam için kullanmaz ve başka şirketlerle paylaşmaz. Satın alımları Google Play, girişi ve bulut kaydını Google Play Oyunlar yürütür; bunun için Google'ın kendi kitaplıkları Google'a kullanım ve teşhis verisi gönderebilir (aşağıda).</p>
+    <p class="date">Yürürlük tarihi: 23 Aralık 2026</p>
+    <p>Nokta Savaşı'nın ("uygulama") geliştiricisi verilerini satmaz, reklam için kullanmaz ve başka şirketlerle paylaşmaz. Uygulamanın tek sunucusu online oyun içindir ve Google'ın altyapısında (Firebase, Google Cloud) çalışır. Satın alımları Google Play, girişi ve bulut kaydını Google Play Oyunlar yürütür; bunun için Google'ın kendi kitaplıkları Google'a kullanım ve teşhis verisi gönderebilir (aşağıda).</p>
     <h2>Toplanan veriler</h2>
     <ul>
-      <li>Uygulamaya özel bir hesap, reklam veya izleme yoktur; uygulamada üçüncü taraf takip yazılımı bulunmaz.</li>
-      <li>Uygulamanın kendisi cihazından yalnızca Google Play Oyunlar'a giriş yaptıysan veri gönderir: bulut kaydın, başarımların ve birkaç oyun sayacı (aşağıda). Giriş yapmadan da oynayabilirsin.</li>
+      <li>Reklam veya izleme yoktur; uygulamada üçüncü taraf takip yazılımı bulunmaz.</li>
+      <li>Online oyunu kullanmazsan uygulama cihazından yalnızca Google Play Oyunlar'a giriş yaptıysan veri gönderir: bulut kaydın, başarımların ve birkaç oyun sayacı (aşağıda). Giriş yapmadan da oynayabilirsin.</li>
+      <li>Online oyunu açarsan uygulama senin için bir online hesap açar; e-posta ya da şifre istemez. Neler saklandığı aşağıda, "Online oyun" bölümünde.</li>
     </ul>
     <h2>Google Play üzerinden satın alımlar ve güncellemeler</h2>
     <ul>
@@ -58,16 +60,65 @@
       <li>Play Oyunlar'a girişi ve oyuncu profilini Google yönetir; Play Oyunlar kitaplığı Google'a kullanım ve teşhis verisi gönderebilir: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
       <li>Bulut kaydını, başarımlarını ve sayaçlarını silmek için: <a href="https://play.google.com/games/profile">Play Oyunlar profilinden</a> bu oyunun verilerini sil. Nasıl yapılacağını bize de sorabilirsin.</li>
     </ul>
+    <h2>Online oyun</h2>
+    <h3>Ne zaman başlar</h3>
+    <ul>
+      <li>Online hesap, online oyunu ("Arkadaşınla oyna") ya da Ayarlar &gt; Online'ı ilk açtığında oluşur. Online oyunu hiç açmazsan hiçbiri oluşmaz.</li>
+      <li>Hesabı Google'ın Firebase Authentication hizmeti açar. Google Play Oyunlar'a giriş yaptıysan hesap Play Oyunlar oyuncu kimliğine bağlanır; telefon değişince online hesabın geri gelir. Giriş yapmadıysan hesap yalnızca bu telefondadır: uygulamayı silersen ya da telefon değişirse ona bir daha ulaşamazsın.</li>
+      <li>Bir davet linkinden yüklediysen uygulama ilk açılışta Google Play'in yükleme bilgisinden (install referrer) davet kodunu bir kez okur ve daveti açar. Okuduğunu yalnızca cihazında hatırlar.</li>
+    </ul>
+    <h3>Neler saklanır</h3>
+    <ul>
+      <li>Seçtiğin oyuncu adı (7 günde bir değiştirilebilir) ve kimseye gösterilmeyen 4 haneli bir etiket.</li>
+      <li>Puanın (Elo), oyun ve galibiyet sayın ve en iyi puanın.</li>
+      <li>Online oyunlar: tahta ayarları, hamleler, skor, sonuç ve puan değişimi.</li>
+      <li>Davetler: kimden kime, hangi tahta ayarlarıyla ve ne zaman.</li>
+      <li>Her rakiple karşılaşma kaydın: kaç kez kazandığınız ve berabere kaldığınız (bir rakiple günde oynanan puanlı oyunları sınırlamak için).</li>
+      <li>Engellediğin oyuncuların listesi, adını en son ne zaman değiştirdiğin ve kabul ettiğin oyun kurallarının sürümü.</li>
+      <li>Bildirim anahtarları (en fazla 3 telefon) ve Firebase kurulum kimliği: sıra sana gelince bildirim göndermek için.</li>
+      <li>Ekranında açık olan online oyun ve zamanı: o oyun zaten ekrandayken aynı oyun için bildirim göndermemek için.</li>
+      <li>Şikâyetler: kimin kimi, hangi sebeple, hangi oyunda şikâyet ettiği ve şikâyet edilenin o anki adı.</li>
+      <li>Sunucu, isteklerin gerçek uygulamadan geldiğini Google Play Integrity ile doğrular (Firebase App Check).</li>
+    </ul>
+    <h3>Kim neyi görür</h3>
+    <ul>
+      <li>Rakibin: adını, puanını ve hamlelerini.</li>
+      <li>Davet linkini alan herkes, link açıkken (en fazla 48 saat): adını ve tahta ayarlarını.</li>
+      <li>Onur listesi: sen ve oynadığın kişiler birbirinizin adını ve puanını görürsünüz.</li>
+      <li>Bildirimlerde rakibinin adı yazar. Bildirimleri Google'ın Firebase Cloud Messaging hizmeti iletir.</li>
+      <li>Geliştirici şikâyetleri okur. Uygunsuz bir adı sıfırlayabilir ya da bir oyuncuyu online oyundan yasaklayabilir. Online oyunun çalışmasını ve maliyetini izlemek için sunucu kayıtlarına bakar.</li>
+    </ul>
+    <h3>Nerede</h3>
+    <p>Online veriler Google Cloud'da, Avrupa Birliği'nde (Belçika) saklanır. Google bu hizmetleri geliştirici adına sağlar; <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> geçerlidir.</p>
+    <h3>Ne kadar</h3>
+    <ul>
+      <li>Hesabın, adın ve puanın: sen silene kadar.</li>
+      <li>Bitmiş online oyunlar: bittikten 30 gün sonra silinir.</li>
+      <li>Süresi dolan ya da kapanan davetler: 7 gün sonra silinir.</li>
+      <li>Şikâyetler: 90 gün.</li>
+      <li>Sunucu kayıtları (hata kayıtları ve isteklerin kayıtları; IP adresini içerebilir): 30 gün.</li>
+    </ul>
+    <h3>Silme</h3>
+    <ul>
+      <li>Uygulamada: Ayarlar &gt; Online &gt; Online hesabımı sil. Adın, puanın, engellerin, bildirim anahtarların, davetlerin, karşılaşma kayıtların ve giriş hesabın hemen silinir; süren oyunların kayıp sayılır, puansız.</li>
+      <li>Uygulamayı sildiysen: <a href="https://noktasavasi.web.app/delete/">noktasavasi.web.app/delete</a> sayfasındaki adımlarla e-postayla iste.</li>
+      <li>Silindikten sonra kalanlar: bitmiş oyunlar rakibinin geçmişinde 30 güne kadar (adın yerine "Silinmiş oyuncu" görünür); seninle ilgili ya da senin gönderdiğin şikâyetler 90 güne kadar; başka oyuncuların engel listelerinde hesap kimliğin (adın kalmaz); sunucu kayıtları 30 güne kadar.</li>
+      <li>Online hesabı silmek Play Oyunlar bulut kaydına, başarımlarına ve cihazındaki verilere dokunmaz.</li>
+    </ul>
     <h2>Bildirimler</h2>
     <ul>
-      <li>Günlük hatırlatmayı açarsan, bulmacayı çözmediğin günlerde seçtiğin saatte bir bildirim gelir. Bildirim cihazında planlanır; sunucu kullanılmaz. Ayarlar'dan kapatabilirsin.</li>
+      <li>Günlük hatırlatmayı açarsan, bulmacayı çözmediğin günlerde seçtiğin saatte bir bildirim gelir. Bu bildirim cihazında planlanır; sunucu kullanılmaz. Ayarlar'dan kapatabilirsin.</li>
+      <li>Online oyunda şu durumlarda sunucu, Firebase Cloud Messaging ile bildirim gönderir: davetin kabul edildiğinde, sıra sana geldiğinde, süren azaldığında ve oyun bittiğinde. Telefonun bildirim ayarlarından kapatabilirsin.</li>
     </ul>
     <h2>İzinler</h2>
     <ul>
       <li>Titreşim: hamle ve kuşatma sırasında dokunsal geri bildirim için.</li>
-      <li>Bildirimler: yalnızca günlük hatırlatmayı açarsan istenir.</li>
-      <li>Google Play faturalandırma, internet ve ağ durumu: Google Play Faturalandırma Kitaplığı'nın satın alımlar ve teşhis verileri için kullandığı izinler.</li>
-      <li>Uyanık tutma, açılışta başlama ve ön plan hizmeti: Android'in iş planlayıcısının (WorkManager) hatırlatmayı zamanında göstermesi için.</li>
+      <li>Bildirimler: günlük hatırlatmayı açarsan istenir. Online oyunda da ilk oyununa girerken bir kez istenir (ad seçerken, davet oluştururken ya da kabul ederken).</li>
+      <li>İnternet ve ağ durumu: satın alımlar ve online oyun için.</li>
+      <li>Bildirim alma (Firebase Cloud Messaging): online oyun bildirimleri için.</li>
+      <li>Yükleme bilgisi (Play Install Referrer): davet linkinden yüklendiğinde davet kodunu okumak için.</li>
+      <li>Google Play faturalandırma: satın alımlar için.</li>
+      <li>Uyanık tutma, açılışta başlama ve ön plan hizmeti: hatırlatmanın ve bildirimlerin zamanında gelmesi için (Android'in iş planlayıcısı WorkManager ve Firebase Cloud Messaging).</li>
     </ul>
     <h2>Çocuklar</h2>
     <p>Uygulama 13 yaş ve üstü içindir; 13 yaşından küçüklere yönelik değildir. Satın alımlar, Google Play'in ebeveyn denetimi ve satın alma onayı ayarlarına tabidir.</p>
@@ -79,12 +130,13 @@
 
   <section id="en" lang="en">
     <h1>Nokta Savaşı — Privacy Policy</h1>
-    <p class="date">Effective date: 16 December 2026</p>
-    <p>The developer of Nokta Savaşı ("the app") runs no server, and does not sell your data, use it for advertising or share it with other companies. Purchases go through Google Play, and sign-in and the cloud save through Google Play Games; Google's own libraries for them may send usage and diagnostic data to Google (see below).</p>
+    <p class="date">Effective date: 23 December 2026</p>
+    <p>The developer of Nokta Savaşı ("the app") does not sell your data, use it for advertising or share it with other companies. The app's only server is for online play and runs on Google's infrastructure (Firebase, Google Cloud). Purchases go through Google Play, and sign-in and the cloud save through Google Play Games; Google's own libraries for them may send usage and diagnostic data to Google (see below).</p>
     <h2>Data collected</h2>
     <ul>
-      <li>There is no account of the app's own, no advertising and no tracking; the app contains no third-party tracking software.</li>
-      <li>The app itself sends data from your device only if you are signed in to Google Play Games: your cloud save, your achievements and a few game counters (see below). You can also play without signing in.</li>
+      <li>There is no advertising and no tracking; the app contains no third-party tracking software.</li>
+      <li>If you do not use online play, the app sends data from your device only if you are signed in to Google Play Games: your cloud save, your achievements and a few game counters (see below). You can also play without signing in.</li>
+      <li>If you open online play, the app creates an online account for you; it asks for no e-mail or password. What is stored is under "Online play" below.</li>
     </ul>
     <h2>Purchases and updates through Google Play</h2>
     <ul>
@@ -109,16 +161,65 @@
       <li>Google manages Play Games sign-in and your player profile; the Play Games library may send usage and diagnostic data to Google: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
       <li>To delete your cloud save, achievements and counters: delete this game's data in your <a href="https://play.google.com/games/profile">Play Games profile</a>. You can also ask us how.</li>
     </ul>
+    <h2>Online play</h2>
+    <h3>When it starts</h3>
+    <ul>
+      <li>Your online account is created the first time you open online play ("Play a friend") or Settings &gt; Online. If you never open online play, none of this is created.</li>
+      <li>The account is created by Google's Firebase Authentication service. If you are signed in to Google Play Games, it is linked to your Play Games player ID, so your online account comes back on a new phone. If you are not signed in, the account exists only on this phone: if you uninstall the app or change phones, you cannot get it back.</li>
+      <li>If you installed the app from an invite link, on the first start the app reads the invite code once from Google Play's install information (install referrer) and opens the invite. It remembers that it did so only on your device.</li>
+    </ul>
+    <h3>What is stored</h3>
+    <ul>
+      <li>The player name you choose (it can change once every 7 days) and a 4-digit tag that is never shown.</li>
+      <li>Your rating (Elo), your number of games and wins, and your best rating.</li>
+      <li>Online games: board settings, moves, score, result and rating change.</li>
+      <li>Invites: from whom to whom, with which board settings, and when.</li>
+      <li>Your record against each opponent: how often each of you won and how often you drew (to limit rated games against one opponent per day).</li>
+      <li>The list of players you blocked, when you last changed your name, and which version of the rules you accepted.</li>
+      <li>Push tokens (up to 3 phones) and the Firebase installation ID, to tell you when it is your turn.</li>
+      <li>The online game you have open, and when: so that no notification is sent for a game already on your screen.</li>
+      <li>Reports: who reported whom, for what reason, in which game, and the reported player's name at that time.</li>
+      <li>The server checks that requests come from the real app with Google Play Integrity (Firebase App Check).</li>
+    </ul>
+    <h3>Who sees what</h3>
+    <ul>
+      <li>Your opponent: your name, rating and moves.</li>
+      <li>Anyone who has your invite link, while it is open (up to 48 hours): your name and the board settings.</li>
+      <li>Hall of fame: you and the people you have played see each other's names and ratings.</li>
+      <li>Notifications show your opponent's name. They are delivered by Google's Firebase Cloud Messaging.</li>
+      <li>The developer reads reports. They can reset an inappropriate name or ban a player from online play. They look at server logs to keep online play running and its cost in check.</li>
+    </ul>
+    <h3>Where</h3>
+    <p>Online data is stored in Google Cloud in the European Union (Belgium). Google provides these services on the developer's behalf; the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies.</p>
+    <h3>How long</h3>
+    <ul>
+      <li>Your account, name and rating: until you delete them.</li>
+      <li>Finished online games: deleted 30 days after they end.</li>
+      <li>Expired or closed invites: deleted after 7 days.</li>
+      <li>Reports: 90 days.</li>
+      <li>Server logs (error logs and request logs, which may include an IP address): 30 days.</li>
+    </ul>
+    <h3>Deleting</h3>
+    <ul>
+      <li>In the app: Settings &gt; Online &gt; Delete my online account. Your name, rating, blocks, push tokens, invites, records against opponents and sign-in account are deleted at once; games you are playing count as losses, unrated.</li>
+      <li>If you have uninstalled the app: ask by e-mail as the page <a href="https://noktasavasi.web.app/delete/">noktasavasi.web.app/delete</a> explains.</li>
+      <li>What stays after a deletion: finished games in your opponents' history for up to 30 days ("Deleted player" shows instead of your name); reports about you or sent by you for up to 90 days; your account ID in other players' block lists (your name does not stay); server logs for up to 30 days.</li>
+      <li>Deleting your online account does not touch your Play Games cloud save, your achievements or the data on your device.</li>
+    </ul>
     <h2>Notifications</h2>
     <ul>
       <li>If you turn on the daily reminder, a notification comes at the hour you chose on days you have not solved the puzzle. It is scheduled on your device; no server is involved. You can turn it off in Settings.</li>
+      <li>In online play, the server sends a notification through Firebase Cloud Messaging when your invite is accepted, when it is your turn, when your time is running out and when a game ends. You can turn these off in your phone's notification settings.</li>
     </ul>
     <h2>Permissions</h2>
     <ul>
       <li>Vibration: haptic feedback for moves and captures.</li>
-      <li>Notifications: asked only if you turn on the daily reminder.</li>
-      <li>Google Play billing, internet and network state: used by the Google Play Billing Library for purchases and its diagnostic data.</li>
-      <li>Wake lock, start at boot and foreground service: used by Android's work scheduler (WorkManager) to show the reminder on time.</li>
+      <li>Notifications: asked if you turn on the daily reminder, and once in online play as you go into your first game (when you choose a name, create an invite or accept one).</li>
+      <li>Internet and network state: for purchases and online play.</li>
+      <li>Receiving notifications (Firebase Cloud Messaging): for online play notifications.</li>
+      <li>Install information (Play Install Referrer): to read the invite code when the app was installed from an invite link.</li>
+      <li>Google Play billing: for purchases.</li>
+      <li>Wake lock, start at boot and foreground service: so that the reminder and notifications arrive on time (Android's work scheduler WorkManager and Firebase Cloud Messaging).</li>
     </ul>
     <h2>Children</h2>
     <p>The app is for ages 13 and up; it is not aimed at children under 13. Purchases follow Google Play's parental controls and purchase approval settings.</p>
