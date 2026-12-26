@@ -29,13 +29,18 @@
 
   <section id="tr" lang="tr">
     <h1>Nokta Savaşı — Gizlilik Politikası</h1>
-    <p class="date">Yürürlük tarihi: 23 Aralık 2026</p>
+    <p class="date">Yürürlük tarihi: 26 Aralık 2026</p>
     <p>Nokta Savaşı'nın ("uygulama") geliştiricisi verilerini satmaz, reklam için kullanmaz ve başka şirketlerle paylaşmaz. Uygulamanın tek sunucusu online oyun içindir ve Google'ın altyapısında (Firebase, Google Cloud) çalışır. Satın alımları Google Play, girişi ve bulut kaydını Google Play Oyunlar yürütür; bunun için Google'ın kendi kitaplıkları Google'a kullanım ve teşhis verisi gönderebilir (aşağıda).</p>
     <h2>Toplanan veriler</h2>
     <ul>
       <li>Reklam veya izleme yoktur; uygulamada üçüncü taraf takip yazılımı bulunmaz.</li>
-      <li>Online oyunu kullanmazsan uygulama cihazından yalnızca Google Play Oyunlar'a giriş yaptıysan veri gönderir: bulut kaydın, başarımların ve birkaç oyun sayacı (aşağıda). Giriş yapmadan da oynayabilirsin.</li>
-      <li>Online oyunu açarsan uygulama senin için bir online hesap açar; e-posta ya da şifre istemez. Neler saklandığı aşağıda, "Online oyun" bölümünde.</li>
+      <li>Online oyunu kullanmazsan uygulama cihazından yalnızca iki durumda veri gönderir:
+        <ul>
+          <li>Google Play Oyunlar'a giriş yaptıysan: bulut kaydın, başarımların ve birkaç oyun sayacı (aşağıda). Giriş yapmadan da oynayabilirsin.</li>
+          <li>Online sekmesini ya da Ayarlar'ı açtığında (3.3 sürümünde oyunu açtığında da): online oyunun açık olup olmadığını soran bir istek. Bu istek hesap açmaz; gerçek uygulamadan geldiğini Google Play Integrity doğrular.</li>
+        </ul>
+      </li>
+      <li>Online oyuna başlarsan uygulama senin için bir online hesap açar; e-posta ya da şifre istemez. Neler saklandığı aşağıda, "Online oyun" bölümünde.</li>
     </ul>
     <h2>Google Play üzerinden satın alımlar ve güncellemeler</h2>
     <ul>
@@ -63,7 +68,7 @@
     <h2>Online oyun</h2>
     <h3>Ne zaman başlar</h3>
     <ul>
-      <li>Online hesap, online oyunu ("Arkadaşınla oyna") ya da Ayarlar &gt; Online'ı ilk açtığında oluşur. Online oyunu hiç açmazsan hiçbiri oluşmaz.</li>
+      <li>Online hesap şunlardan ilkini yaptığında oluşur: arkadaşını davet etme düğmesine dokunmak, bir davet linkini açmak ya da Ayarlar &gt; Online'a girmek. (Geliştirici modundaki online denemesi de hesap açar.) Yalnızca Online sekmesine bakmak hesap açmaz. Bunların hiçbirini yapmazsan aşağıdakilerin hiçbiri oluşmaz.</li>
       <li>Hesabı Google'ın Firebase Authentication hizmeti açar. Google Play Oyunlar'a giriş yaptıysan hesap Play Oyunlar oyuncu kimliğine bağlanır; telefon değişince online hesabın geri gelir. Giriş yapmadıysan hesap yalnızca bu telefondadır: uygulamayı silersen ya da telefon değişirse ona bir daha ulaşamazsın.</li>
       <li>Bir davet linkinden yüklediysen uygulama ilk açılışta Google Play'in yükleme bilgisinden (install referrer) davet kodunu bir kez okur ve daveti açar. Okuduğunu yalnızca cihazında hatırlar.</li>
     </ul>
@@ -130,13 +135,18 @@
 
   <section id="en" lang="en">
     <h1>Nokta Savaşı — Privacy Policy</h1>
-    <p class="date">Effective date: 23 December 2026</p>
+    <p class="date">Effective date: 26 December 2026</p>
     <p>The developer of Nokta Savaşı ("the app") does not sell your data, use it for advertising or share it with other companies. The app's only server is for online play and runs on Google's infrastructure (Firebase, Google Cloud). Purchases go through Google Play, and sign-in and the cloud save through Google Play Games; Google's own libraries for them may send usage and diagnostic data to Google (see below).</p>
     <h2>Data collected</h2>
     <ul>
       <li>There is no advertising and no tracking; the app contains no third-party tracking software.</li>
-      <li>If you do not use online play, the app sends data from your device only if you are signed in to Google Play Games: your cloud save, your achievements and a few game counters (see below). You can also play without signing in.</li>
-      <li>If you open online play, the app creates an online account for you; it asks for no e-mail or password. What is stored is under "Online play" below.</li>
+      <li>If you do not use online play, the app sends data from your device in only two cases:
+        <ul>
+          <li>If you are signed in to Google Play Games: your cloud save, your achievements and a few game counters (see below). You can also play without signing in.</li>
+          <li>When you open the Online tab or Settings (in version 3.3, also when you open the game): a request that asks whether online play is open. It creates no account; Google Play Integrity confirms that it comes from the real app.</li>
+        </ul>
+      </li>
+      <li>If you start using online play, the app creates an online account for you; it asks for no e-mail or password. What is stored is under "Online play" below.</li>
     </ul>
     <h2>Purchases and updates through Google Play</h2>
     <ul>
@@ -164,7 +174,7 @@
     <h2>Online play</h2>
     <h3>When it starts</h3>
     <ul>
-      <li>Your online account is created the first time you open online play ("Play a friend") or Settings &gt; Online. If you never open online play, none of this is created.</li>
+      <li>Your online account is created when you first do one of these: tap the button to invite a friend, open an invite link, or open Settings &gt; Online. (The online test in developer mode creates one too.) Only looking at the Online tab creates no account. If you do none of these, nothing listed below is created.</li>
       <li>The account is created by Google's Firebase Authentication service. If you are signed in to Google Play Games, it is linked to your Play Games player ID, so your online account comes back on a new phone. If you are not signed in, the account exists only on this phone: if you uninstall the app or change phones, you cannot get it back.</li>
       <li>If you installed the app from an invite link, on the first start the app reads the invite code once from Google Play's install information (install referrer) and opens the invite. It remembers that it did so only on your device.</li>
     </ul>
